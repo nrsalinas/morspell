@@ -1,5 +1,6 @@
 
 import dataloader as dl
+from clust import spectr
 
 import numpy as np
 #import pandas as pd
@@ -32,7 +33,7 @@ labenc = LabelEncoder()
 X_sca = scaler.fit_transform(X)
 
 if clustme:
-
+	"""
 	chscore = []
 	dbscore = []
 	sscore = []
@@ -64,6 +65,8 @@ if clustme:
 
 	print(f"Best Silhouette score: {max(sscore)}")
 	print(f"Best Silhouette clustering:\n{lab_hist[sscore.index(max(sscore))]}")
+	"""
+	thscore,thclust = spectr(X_sca, score_clust)
 
 exit()
 
