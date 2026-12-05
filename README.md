@@ -30,3 +30,6 @@ A repository with standard numerical analyses (statistical or not) used in speci
 
 59 samples, 19 characters (all continuous)
 
+7. Selaginella
+
+103 samples, 21 characters (3 discrete, 18 continuous)

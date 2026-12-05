@@ -1,9 +1,10 @@
 import pandas as pd
 
 example_meta = {
-	"squirrel":{
+
+	"squirrels":{
 		"filename":"../../data/squirrels.csv",
-		"name": "squirrel",
+		"name": "squirrels",
 		"id_col": "SampleID",
 		"var_cols": [
 			'CBL', 'ZB', 'BBC', 'HBC', 'LN', 'WN', 'IOB', 'POB', 'LD', 'LIF',
@@ -13,7 +14,19 @@ example_meta = {
 		"lineage_col": "lineage",
 		"sex_col": "SEX",
 		#"sex": "male"
-		}
+		},
+
+	"ants":{
+		"filename":"../../data/ants.csv",
+		"name": "ants",
+		"id_col": "SpecimenCode",
+		"var_cols": [
+			"CL", "PoOC", "PrOc", "CWb", "CW", "FR", "TCD", "GPD", "ClyL",
+			"SL", "EL", "OMD", "MW", "PEW", "MPD", "HTL", "ML", "MPH", "NOH"
+		],
+		"lineage_col": "SpeciesCode",
+		"sex_col": None,
+	}
 }
 
 class Data:
@@ -31,8 +44,10 @@ class Data:
 
 		self.name = name
 		self.var_cols = var_cols
+		self.var_cols_trans = []
 		self.lineage_col = lineage_col
-		self.clust_col = None
+		self.clust_col = "clusters"
+		self.clust_encoded = "cluster_encoded"
 		self.sex_col = sex_col
 		self.sex = sex
 		self.id_col = id_col
@@ -58,7 +73,7 @@ class Data:
 
 class Example(Data):
 
-	def __init__(self, example_name, example_sex):
+	def __init__(self, example_name, example_sex=None):
 		super().__init__(
 			filename = example_meta[example_name]["filename"], 
 			name = example_meta[example_name]["name"], 
@@ -69,15 +84,18 @@ class Example(Data):
 			sex = example_sex
 		)
 
-		if self.name == "squirrel":
+		if self.name == "squirrels":
 			self.df.loc[
 				self.df[self.lineage_col] != "north", self.lineage_col
 				] = "no-north"
 
+		if self.name == "ants":
+			pass
+
 
 if __name__ == "__main__":
 
-	newsq = Example("squirrel", "male")
+	newsq = Example("squirrels", "male")
 	print(newsq.df.shape)
 	newmeta = newsq.get_metadata()
 	print(newmeta)
