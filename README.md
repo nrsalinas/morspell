@@ -16,7 +16,7 @@ A repository with standard numerical analyses (statistical or not) used in speci
 
 3. Corals
 
-74 samples, 27 characters (16 discrete and 11 continuous).
+36 unique samples (74 samples measured during three field work sessions), 27 characters (16 discrete and 11 continuous).
 
 4. Sedges
 
